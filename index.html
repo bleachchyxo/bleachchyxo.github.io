@@ -90,6 +90,45 @@ main{max-width:900px;margin:auto;padding:0 24px}
 .contact-label{margin:0 0 8px;color:#757584;font-size:22px;font-weight:700;line-height:1.4}
 .contact-value{margin:0;color:#24446f;font-size:26px;font-weight:700;line-height:1.4;direction:ltr;unicode-bidi:isolate}
 
+/* Secret clickable contact rows */
+.contact-item a{
+    display:block;
+    text-decoration:none;
+    color:inherit;
+    cursor:pointer;
+}
+.contact-item a:hover .contact-value{
+    color:#1daa61;
+    transition:color .2s;
+}
+
+/* Social media icons */
+.social-links{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:22px;
+    margin:22px auto 0;
+}
+.social-links a{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:48px;
+    height:48px;
+    color:#24446f;
+    transition:color .2s,transform .2s;
+}
+.social-links a:hover{
+    color:#1daa61;
+    transform:translateY(-3px);
+}
+.social-links svg{
+    width:30px;
+    height:30px;
+    fill:currentColor;
+}
+
 /* Scroll offsets */
 #services-title,#contact-title{scroll-margin-top:110px}
 
@@ -316,22 +355,63 @@ main{max-width:900px;margin:auto;padding:0 24px}
 
 <div class="contact-card">
 
+<!-- Phone -->
 <div class="contact-item">
+<a href="tel:+972534442434">
 <p class="contact-label">הקריות</p>
 <p class="contact-value" dir="ltr">053-444-2434</p>
+</a>
 </div>
 
+<!-- WhatsApp -->
 <div class="contact-item">
+<a href="https://wa.me/972534442434"
+target="_blank"
+rel="noopener noreferrer">
 <p class="contact-label">WhatsApp</p>
 <p class="contact-value" dir="ltr">053-444-2434</p>
+</a>
 </div>
 
+<!-- Email -->
 <div class="contact-item">
+<a href="mailto:">
 <p class="contact-label">דוא״ל</p>
-<p class="contact-value" dir="ltr">example@email.com</p>
+<p class="contact-value" dir="ltr">gacleaning.co.il</p>
+</a>
 </div>
 
 </div>
+
+<!-- Social Media Icons -->
+<div class="social-links">
+
+<!-- Instagram -->
+<a href="https://www.instagram.com/gacleaningserv/"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="Instagram">
+
+<svg viewBox="0 0 24 24">
+<path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3zm11 1.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/>
+</svg>
+
+</a>
+
+<!-- Facebook Messenger -->
+<a href="FACEBOOK_MESSENGER_LINK"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="Facebook Messenger">
+
+<svg viewBox="0 0 24 24">
+<path d="M12 2C6.48 2 2 6.15 2 11.27c0 2.91 1.43 5.5 3.67 7.19V22l3.35-1.84c.95.26 1.95.39 2.98.39 5.52 0 10-4.15 10-9.28C22 6.15 17.52 2 12 2zm1 12.5-2.55-2.72-4.95 2.72 5.45-5.79 2.61 2.72 4.89-2.72L13 14.5z"/>
+</svg>
+
+</a>
+
+</div>
+
 </div>
 </section>
 
@@ -341,7 +421,11 @@ main{max-width:900px;margin:auto;padding:0 24px}
 </footer>
 
 <!-- Floating WhatsApp -->
-<a class="whatsapp-float" href="https://wa.me/972534442434" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">WA</a>
+<a class="whatsapp-float"
+href="https://wa.me/972534442434"
+target="_blank"
+rel="noopener noreferrer"
+aria-label="Contact us on WhatsApp">WA</a>
 
 </body>
 </html>
