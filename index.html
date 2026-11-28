@@ -9,19 +9,20 @@
 
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;color:#202a3a;background:#f7f8fc}
+html{scroll-behavior:smooth;margin:0;padding:0}
+body{margin:0;padding:0;font-family:Arial,sans-serif;color:#202a3a;background:#f7f8fc}
 
 /* Navigation */
-.top-bar{position:sticky;top:0;z-index:10;padding:18px 32px;background:rgba(221,231,254,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 16px rgba(40,55,90,.12)}
+.top-bar{position:sticky;top:0;z-index:10;margin:0;padding:18px 32px;background:rgba(221,231,254,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 16px rgba(40,55,90,.12)}
 .top-bar nav{display:flex;direction:ltr;justify-content:space-between;align-items:center;max-width:1100px;margin:auto;position:relative}
 .logo img{display:block;height:30px;width:auto}
 .links{display:flex;direction:rtl;gap:24px}
 .links a{color:#060C13;text-decoration:none}
 .mobile-menu{display:none;padding:0;border:0;background:transparent;color:#0033fc;font-size:30px;font-weight:bold;line-height:1;cursor:pointer}
+.mobile-menu-cta{display:none}
 
 /* Hero */
-.hero-image{position:relative;width:100%;height:clamp(240px,40vw,520px);overflow:hidden;border-bottom:24px solid transparent;border-image:linear-gradient(to right,#4a80c4,#24446f) 1}
+.hero-image{position:relative;width:100%;height:clamp(240px,40vw,520px);margin:0;overflow:hidden;border-bottom:24px solid transparent;border-image:linear-gradient(to right,#4a80c4,#24446f) 1}
 .hero-image>img{display:block;width:100%;height:100%;object-fit:cover;filter:blur(2px);transform:scale(1.03)}
 .hero-image::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(39,104,185,.35),rgba(39,104,185,.18));pointer-events:none}
 .hero-content{position:absolute;z-index:1;top:50%;right:8%;width:84%;transform:translateY(-50%);text-align:right;text-shadow:0 2px 8px rgba(0,0,0,.35)}
@@ -102,7 +103,7 @@ main{max-width:900px;margin:auto;padding:0 24px}
 /* Footer */
 .site-footer{margin-top:65px;padding:28px 20px;background:#24446f;color:white;text-align:center;font-size:17px;direction:ltr;unicode-bidi:isolate}
 
-/* Floating WhatsApp */
+/* WhatsApp */
 .whatsapp-float{position:fixed;bottom:25px;left:25px;z-index:9999;display:flex;justify-content:center;align-items:center;width:58px;height:58px;border:4px solid #1daa61;border-radius:50%;background:white;color:#1daa61;font-size:20px;font-weight:800;text-decoration:none;box-shadow:0 0 12px 4px #d9fdd3;transition:transform .2s}
 .whatsapp-float:hover{transform:scale(1.1)}
 
@@ -110,20 +111,20 @@ main{max-width:900px;margin:auto;padding:0 24px}
 #services-title,#contact-title,#process-section,#contact-info{scroll-margin-top:110px}
 
 /* Desktop */
+@media(min-width:521px){
+.links .mobile-menu-cta{display:none}
+}
 @media(min-width:768px){.logo{transform:translateX(55px)}}
 
 /* Mobile */
 @media(max-width:520px){
 .top-bar{padding:14px 18px;background:#dde7fe}
 .top-bar nav{position:relative}
-.links{display:none;position:absolute;top:calc(100% + 14px);right:-18px;left:-18px;width:calc(100% + 36px);padding:24px 20px 28px;background:#dde7fe;box-shadow:0 8px 16px rgba(40,55,90,.12);flex-direction:column;gap:0;z-index:20}
+.links{display:none;position:absolute;top:100%;right:-18px;left:-18px;width:calc(100% + 36px);padding:24px 20px 28px;background:#dde7fe;box-shadow:0 8px 16px rgba(40,55,90,.12);flex-direction:column;gap:0;z-index:20}
 .links.open{display:flex}
 .links a{display:block;padding:17px 10px;color:#24446f;font-size:21px;font-weight:700;text-align:right}
 .links .mobile-menu-cta{display:block;margin-top:20px;padding:15px 20px;border-radius:999px;background:#24446f;color:white;font-size:19px;text-align:center}
-.links .mobile-menu-cta:hover{background:#1daa61}
 .mobile-menu{display:block;margin-left:auto}
-</style>
-</head>
 
 .hero-image{height:calc(90svh - 100px);min-height:0;max-height:800px}
 .hero-image>img{object-position:65% 20%}
@@ -184,16 +185,16 @@ main{max-width:900px;margin:auto;padding:0 24px}
 <!-- Navigation -->
 <header class="top-bar">
 <nav>
-<div class="logo"><img src="ga-icon.png" alt="GA Cleaning"></div>
+  <div class="logo"><img src="ga-icon.png" alt="GA Cleaning"></div>
 
-<div class="links" id="site-menu">
-<a href="#about">מי אנחנו</a>
-<a href="#services-title">קטלוג השירותים</a>
-<a href="#process-section">תהליך</a>
-<a class="mobile-menu-cta" href="#contact-info">לקבלת מידע</a>
-</div>
+  <div class="links" id="navLinks">
+    <a href="#about">מי אנחנו</a>
+    <a href="#services-title">קטלוג השירותים</a>
+    <a href="#process-section">תהליך העבודה</a>
+    <a class="mobile-menu-cta" href="#contact-info">לקבלת מידע</a>
+  </div>
 
-<button class="mobile-menu" type="button" aria-label="פתח תפריט" aria-expanded="false" aria-controls="site-menu" onclick="toggleMenu()">☰</button>
+  <button class="mobile-menu" type="button" aria-label="פתח תפריט" aria-expanded="false" onclick="toggleMenu()">☰</button>
 </nav>
 </header>
 
@@ -201,13 +202,14 @@ main{max-width:900px;margin:auto;padding:0 24px}
 <section class="hero-image">
 <img src="istock-903249194.jpg" alt="ניקיון מקצועי">
 <div class="hero-content">
-<h1>ניקיון בניינים מקצועי באזור הקריות</h1>
-<p class="main-text">הבניין שלכם מתוחזק בלי דאגות</p>
-<p class="description">שירותי ניקיון שוטפים לבנייני מגורים, עם הקפדה על איכות, אמינות ושירות אישי.</p>
-<div class="hero-buttons">
-<a class="hero-button primary" href="#services-title">למידע נוסף</a>
-<a class="hero-button secondary" href="https://wa.me/972534442434" target="_blank" rel="noopener noreferrer">יצירת קשר ב-WhatsApp</a>
-</div>
+  <h1>ניקיון בניינים מקצועי באזור הקריות</h1>
+  <p class="main-text">הבניין שלכם מתוחזק בלי דאגות</p>
+  <p class="description">שירותי ניקיון שוטפים לבנייני מגורים, עם הקפדה על איכות, אמינות ושירות אישי.</p>
+
+  <div class="hero-buttons">
+    <a class="hero-button primary" href="#services-title">למידע נוסף</a>
+    <a class="hero-button secondary" href="https://wa.me/972534442434" target="_blank" rel="noopener noreferrer">יצירת קשר ב-WhatsApp</a>
+  </div>
 </div>
 </section>
 
@@ -215,14 +217,16 @@ main{max-width:900px;margin:auto;padding:0 24px}
 <section class="about-heading" id="about">
 <h2>מי אנחנו</h2>
 <h3>GA Cleaning מתמחה בניקיון שוטף של בנייני מגורים באזור הקריות</h3>
+
 <div class="about-description">
-<p>אנו מעניקים לוועדי בתים שירות מקצועי, אמין וקבוע, תוך הקפדה על ניקיון, סדר ותחזוקה של השטחים המשותפים בבניין.</p>
+  <p>אנו מעניקים לוועדי בתים שירות מקצועי, אמין וקבוע, תוך הקפדה על ניקיון, סדר ותחזוקה של השטחים המשותפים בבניין.</p>
 </div>
+
 <div class="about-badges">
-<div class="about-badge">אמינות</div>
-<div class="about-badge">שירות קבוע</div>
-<div class="about-badge">ניקיון יסודי</div>
-<div class="about-badge">יחס אישי</div>
+  <div class="about-badge">אמינות</div>
+  <div class="about-badge">שירות קבוע</div>
+  <div class="about-badge">ניקיון יסודי</div>
+  <div class="about-badge">יחס אישי</div>
 </div>
 </section>
 
@@ -237,54 +241,54 @@ main{max-width:900px;margin:auto;padding:0 24px}
 <section class="card">
 <img src="lobby.jpg" alt="לובי הבניין">
 <div class="card-content">
-<p class="card-category">ניקיון פנים</p>
-<h2 class="card-title">ניקיון לובי וכניסה</h2>
-<p class="card-description">ניקיון יסודי של אולמות הכניסה והשטחים המשותפים, כולל שטיפת רצפות והסרת אבק.</p>
+  <p class="card-category">ניקיון פנים</p>
+  <h2 class="card-title">ניקיון לובי וכניסה</h2>
+  <p class="card-description">ניקיון יסודי של אולמות הכניסה והשטחים המשותפים, כולל שטיפת רצפות והסרת אבק.</p>
 </div>
 </section>
 
 <section class="card">
 <img src="stairs.jpg" alt="חדר מדרגות">
 <div class="card-content">
-<p class="card-category">ניקיון פנים</p>
-<h2 class="card-title">ניקיון חדרי מדרגות</h2>
-<p class="card-description">שטיפת רצפות באופן קבוע, ניקוי משטחים והסרת אבק לאורך כל חדרי המדרגות בבניין.</p>
+  <p class="card-category">ניקיון פנים</p>
+  <h2 class="card-title">ניקיון חדרי מדרגות</h2>
+  <p class="card-description">שטיפת רצפות באופן קבוע, ניקוי משטחים והסרת אבק לאורך כל חדרי המדרגות בבניין.</p>
 </div>
 </section>
 
 <section class="card">
 <img src="elevator.jpg" alt="מעלית הבניין">
 <div class="card-content">
-<p class="card-category">ניקיון פנים</p>
-<h2 class="card-title">ניקיון מעליות</h2>
-<p class="card-description">ניקוי רצפת המעלית, הדלתות, המראות והמשטחים הפנימיים לשמירה על סביבת מעלית נקייה ומטופחת.</p>
+  <p class="card-category">ניקיון פנים</p>
+  <h2 class="card-title">ניקיון מעליות</h2>
+  <p class="card-description">ניקוי רצפת המעלית, הדלתות, המראות והמשטחים הפנימיים לשמירה על סביבת מעלית נקייה ומטופחת.</p>
 </div>
 </section>
 
 <section class="card">
 <img src="entrance.jpg" alt="דלתות הכניסה לבניין">
 <div class="card-content">
-<p class="card-category">ניקיון מתמחה</p>
-<h2 class="card-title">ניקוי דלתות כניסה וזכוכית</h2>
-<p class="card-description">הסרת טביעות אצבעות, אבק ולכלוך מדלתות הכניסה ומשטחי הזכוכית לשמירה על מראה נקי ומבריק.</p>
+  <p class="card-category">ניקיון מתמחה</p>
+  <h2 class="card-title">ניקוי דלתות כניסה וזכוכית</h2>
+  <p class="card-description">הסרת טביעות אצבעות, אבק ולכלוך מדלתות הכניסה ומשטחי הזכוכית לשמירה על מראה נקי ומבריק.</p>
 </div>
 </section>
 
 <section class="card">
 <img src="trash.jpg" alt="חדר האשפה">
 <div class="card-content">
-<p class="card-category">היגיינה ותברואה</p>
-<h2 class="card-title">ניקיון חדרי אשפה</h2>
-<p class="card-description">שטיפה וניקוי של חדרי האשפה והאזורים הסמוכים להם, לשמירה על היגיינה, ניקיון וסביבה נעימה.</p>
+  <p class="card-category">היגיינה ותברואה</p>
+  <h2 class="card-title">ניקיון חדרי אשפה</h2>
+  <p class="card-description">שטיפה וניקוי של חדרי האשפה והאזורים הסמוכים להם, לשמירה על היגיינה, ניקיון וסביבה נעימה.</p>
 </div>
 </section>
 
 <section class="card">
 <img src="parking.jpg" alt="חניון הבניין">
 <div class="card-content">
-<p class="card-category">ניקיון שטחים חיצוניים ומשותפים</p>
-<h2 class="card-title">ניקיון חניונים</h2>
-<p class="card-description">טאטוא שוטף, איסוף פסולת וניקוי רצפות בשטחי החניה המשותפים של הבניין.</p>
+  <p class="card-category">ניקיון שטחים חיצוניים ומשותפים</p>
+  <h2 class="card-title">ניקיון חניונים</h2>
+  <p class="card-description">טאטוא שוטף, איסוף פסולת וניקוי רצפות בשטחי החניה המשותפים של הבניין.</p>
 </div>
 </section>
 
@@ -292,93 +296,93 @@ main{max-width:900px;margin:auto;padding:0 24px}
 </section>
 
 <!-- Process -->
-<section class="quote-process-section" id="contact">
+<section class="quote-process-section" id="process-section">
 <div class="quote-content">
 
-<h2 id="process-section">כך מתבצע תהליך קבלת הצעת המחיר</h2>
+<h2>כך מתבצע תהליך קבלת הצעת המחיר</h2>
 <h3>צעדים ברורים לניהול כל שירות</h3>
 <p class="quote-description">אנו מתאמים את השירות משלב מיפוי הצרכים ועד למעקב אחר ביצועו.</p>
 
 <div class="quote-button-wrapper">
-<a class="quote-button" href="#contact-info">קבלת הצעת מחיר</a>
+  <a class="quote-button" href="#contact-info">קבלת הצעת מחיר</a>
 </div>
 
 <div class="process-step">
-<p class="step-number">01</p>
-<div>
-<h3 class="step-title">יוצרים קשר</h3>
-<p class="step-description">פונים אלינו דרך WhatsApp או בטלפון.</p>
-</div>
+  <p class="step-number">01</p>
+  <div>
+    <h3 class="step-title">יוצרים קשר</h3>
+    <p class="step-description">פונים אלינו דרך WhatsApp או בטלפון.</p>
+  </div>
 </div>
 
 <div class="process-divider"></div>
 
 <div class="process-step">
-<p class="step-number">02</p>
-<div>
-<h3 class="step-title">מקבלים הצעת מחיר</h3>
-<p class="step-description">אנחנו בודקים את צורכי הבניין ומציעים תוכנית ניקיון מתאימה.</p>
-</div>
+  <p class="step-number">02</p>
+  <div>
+    <h3 class="step-title">מקבלים הצעת מחיר</h3>
+    <p class="step-description">אנחנו בודקים את צורכי הבניין ומציעים תוכנית ניקיון מתאימה.</p>
+  </div>
 </div>
 
 <div class="process-divider"></div>
 
 <div class="process-step">
-<p class="step-number">03</p>
-<div>
-<h3 class="step-title">מתחילים בשירות</h3>
-<p class="step-description">קובעים את תדירות הניקיון ומתחילים לעבוד.</p>
-</div>
+  <p class="step-number">03</p>
+  <div>
+    <h3 class="step-title">מתחילים בשירות</h3>
+    <p class="step-description">קובעים את תדירות הניקיון ומתחילים לעבוד.</p>
+  </div>
 </div>
 
 </div>
 </section>
 
 <!-- Contact -->
-<section class="contact-section">
+<section class="contact-section" id="contact-info">
 <div class="contact-content">
 
-<h2 id="contact-info">בואו נדבר על הפעילות שלכם</h2>
+<h2>בואו נדבר על הפעילות שלכם</h2>
 <h3 id="contact-title">בואו נבנה פתרון שמתאים בדיוק לצרכים שלכם</h3>
 <p class="contact-description">צרו קשר עם הצוות שלנו לקבלת מידע על השירות שאתם צריכים.</p>
 
 <div class="contact-card">
 
 <div class="contact-item">
-<a href="tel:+972534442434">
-<p class="contact-label">הקריות</p>
-<p class="contact-value">053-444-2434</p>
-</a>
+  <a href="tel:+972534442434">
+    <p class="contact-label">הקריות</p>
+    <p class="contact-value">053-444-2434</p>
+  </a>
 </div>
 
 <div class="contact-item">
-<a href="https://wa.me/972534442434" target="_blank" rel="noopener noreferrer">
-<p class="contact-label">WhatsApp</p>
-<p class="contact-value">053-444-2434</p>
-</a>
+  <a href="https://wa.me/972534442434" target="_blank" rel="noopener noreferrer">
+    <p class="contact-label">WhatsApp</p>
+    <p class="contact-value">053-444-2434</p>
+  </a>
 </div>
 
 <div class="contact-item">
-<a href="mailto:gacleaning@com.il">
-<p class="contact-label">דוא״ל</p>
-<p class="contact-value">gacleaning@com.il</p>
-</a>
+  <a href="mailto:gacleaning@com.il">
+    <p class="contact-label">דוא״ל</p>
+    <p class="contact-value">gacleaning@com.il</p>
+  </a>
 </div>
 
 </div>
 
-<!-- Social Media -->
+<!-- Social links -->
 <div class="social-links">
 
 <a href="https://www.instagram.com/gacleaningserv/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
 <svg viewBox="0 0 24 24">
-<path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3zm11 1.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/>
+<path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
 </svg>
 </a>
 
-<a href="https://www.facebook.com/share/1bpG4AVN5t/?mibextid=wwXlfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+<a href="https://www.facebook.com/messages/t/GA-Cleaning-Services" target="_blank" rel="noopener noreferrer" aria-label="Facebook Messenger">
 <svg viewBox="0 0 24 24">
-<path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7z"/>
+<path d="M12 2C6.48 2 2 6.15 2 11.27c0 2.92 1.45 5.52 3.72 7.22V22l3.4-1.87c.91.25 1.88.38 2.88.38 5.52 0 10-4.15 10-9.24S17.52 2 12 2zm1 12.44-2.55-2.72-4.98 2.72 5.47-5.81 2.61 2.72 4.92-2.72L13 14.44z"/>
 </svg>
 </a>
 
@@ -395,22 +399,17 @@ main{max-width:900px;margin:auto;padding:0 24px}
 <a class="whatsapp-float" href="https://wa.me/972534442434" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">WA</a>
 
 <script>
-const menu=document.getElementById('site-menu');
-const button=document.querySelector('.mobile-menu');
-
 function toggleMenu(){
-  const open=menu.classList.toggle('open');
-  button.setAttribute('aria-expanded',open);
-  button.setAttribute('aria-label',open?'סגור תפריט':'פתח תפריט');
-  button.textContent=open?'✕':'☰';
+  const menu=document.getElementById('navLinks');
+  const button=document.querySelector('.mobile-menu');
+  const isOpen=menu.classList.toggle('open');
+  button.setAttribute('aria-expanded',isOpen);
 }
 
-menu.querySelectorAll('a').forEach(link=>{
+document.querySelectorAll('#navLinks a').forEach(link=>{
   link.addEventListener('click',()=>{
-    menu.classList.remove('open');
-    button.setAttribute('aria-expanded','false');
-    button.setAttribute('aria-label','פתח תפריט');
-    button.textContent='☰';
+    document.getElementById('navLinks').classList.remove('open');
+    document.querySelector('.mobile-menu').setAttribute('aria-expanded','false');
   });
 });
 </script>
