@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disposable email checker</title>
+<meta name="description" content="Paste an email address or domain to see whether it belongs to a disposable email service.">
+<style>
+:root {
+  --paper: #f3f5f7;
+  --ink: #14202b;
+  --muted: #5b6874;
+  --rule: #cdd5dc;
+  --field: #ffffff;
+  --action: #1f4e9c;
+  --action-ink: #ffffff;
+  --flag: #b4400f;
+  --flag-bg: #fbece3;
+  --clear: #1b6b43;
+  --clear-bg: #e4f3ea;
+  --note-bg: #e8ecf0;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #10161c;
+    --ink: #e8edf1;
+    --muted: #93a0ab;
+    --rule: #2b3640;
+    --field: #17202a;
+    --action: #7aa5ee;
+    --action-ink: #0c1626;
+    --flag: #f2a27a;
+    --flag-bg: #2e1a10;
+    --clear: #82cfa3;
+    --clear-bg: #12261b;
+    --note-bg: #1c252e;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  padding: 3rem 1.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 34rem; margin: 0 auto; }
+h1 {
+  margin: 0 0 .5rem;
+  font: 600 clamp(1.9rem, 6vw, 2.6rem)/1.1 ui-serif, Georgia, "Times New Roman", serif;
+  letter-spacing: -.01em;
+}
+.lead { margin: 0 0 2rem; color: var(--muted); }
+label { display: block; margin-bottom: .4rem; font-weight: 600; }
+.row { display: flex; gap: .5rem; }
+input {
+  flex: 1; min-width: 0;
+  padding: .8rem .9rem;
+  border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--field); color: var(--ink);
+  font: inherit;
+}
+button {
+  padding: .8rem 1.25rem;
+  border: 0; border-radius: 6px;
+  background: var(--action); color: var(--action-ink);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+button:disabled { opacity: .6; cursor: progress; }
+input:focus-visible, button:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+#out { margin-top: 1.5rem; }
+.result { padding: 1.1rem 1.25rem; border-radius: 6px; border-left: 5px solid; }
+.result strong { display: block; margin-bottom: .2rem; font: 600 1.5rem/1.2 ui-serif, Georgia, serif; }
+.result code { font: .95em ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.flag { background: var(--flag-bg); border-color: var(--flag); color: var(--flag); }
+.clear { background: var(--clear-bg); border-color: var(--clear); color: var(--clear); }
+.note { background: var(--note-bg); border-color: var(--muted); color: var(--ink); }
+.result span { color: var(--ink); }
+small { display: block; margin-top: 2.5rem; color: var(--muted); }
+@media (max-width: 30rem) { .row { flex-direction: column; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Disposable email checker</h1>
+  <p class="lead">Paste an email address or a domain to see if it comes from a throwaway email service.</p>
+
+  <form id="form" novalidate>
+    <label for="value">Email address or domain</label>
+    <div class="row">
+      <input id="value" name="value" type="text" inputmode="email" autocomplete="off"
+             autocapitalize="off" spellcheck="false" placeholder="name@example.com">
+      <button id="go" type="submit">Check</button>
+    </div>
+  </form>
+
+  <div id="out" role="status" aria-live="polite" hidden></div>
+
+  <small>Only the domain is used for the check. Results come from public blocklists and can occasionally be wrong. A clean result doesn’t prove an address exists.</small>
+</main>
+
+<script>
+const API_URL = "https://disposable-email-api.bleachchyxo.workers.dev/v1/check";
+
+const form = document.getElementById("form");
+const input = document.getElementById("value");
+const button = document.getElementById("go");
+const out = document.getElementById("out");
+
+function show(kind, title, detail) {
+  const heading = document.createElement("strong");
+  const body = document.createElement("span");
+  heading.textContent = title;
+  if (typeof detail === "string") body.textContent = detail;
+  else body.append(...detail);
+  out.replaceChildren(heading, body);
+  out.className = "result " + kind;
+  out.hidden = false;
+}
+
+function domainText(domain, rest) {
+  const code = document.createElement("code");
+  code.textContent = domain;
+  return [code, " " + rest];
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const value = input.value.trim();
+  if (!value) return show("note", "Nothing to check", "Enter an email address or a domain.");
+
+  button.disabled = true;
+  button.textContent = "Checking…";
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+
+  try {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(value.includes("@") ? { email: value } : { domain: value }),
+      signal: controller.signal
+    });
+    const data = await res.json().catch(() => ({}));
+
+    if (res.ok && typeof data.disposable === "boolean" && typeof data.domain === "string") {
+      if (data.disposable) {
+        show("flag", "Disposable", domainText(data.domain, "is on our list of disposable email domains."));
+      } else {
+        show("clear", "Not flagged", domainText(data.domain, "isn’t on our list of disposable email domains."));
+      }
+    } else if (res.ok) {
+      show("note", "Unexpected response", "The service returned an invalid response. Try again later.");
+    } else if (res.status === 400) {
+      show("note", "Invalid input", "That isn’t a valid email address or domain. Try something like name@example.com.");
+    } else if (res.status === 429) {
+      show("note", "Too many checks", "You’ve made a lot of requests. Wait a minute and try again.");
+    } else {
+      show("note", "Service error", "Something went wrong on our side. Try again in a moment.");
+    }
+  } catch (err) {
+    if (err.name === "AbortError") show("note", "Timed out", "The check took too long. Try again.");
+    else show("note", "Connection problem", "Couldn’t reach the service. Check your connection and try again.");
+  } finally {
+    clearTimeout(timer);
+    button.disabled = false;
+    button.textContent = "Check";
+  }
+});
+</script>
+</body>
+</html>
