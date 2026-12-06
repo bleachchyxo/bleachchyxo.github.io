@@ -55,7 +55,7 @@ h1 {
 .lead { margin: 0 0 2rem; color: var(--muted); }
 label { display: block; margin-bottom: .4rem; font-weight: 600; }
 .row { display: flex; gap: .5rem; }
-input {
+input, select {
   flex: 1; min-width: 0;
   padding: .8rem .9rem;
   border: 1px solid var(--rule); border-radius: 6px;
@@ -79,6 +79,20 @@ input:focus-visible, button:focus-visible { outline: 3px solid var(--action); ou
 .note { background: var(--note-bg); border-color: var(--muted); color: var(--ink); }
 .result span { color: var(--ink); }
 small { display: block; margin-top: 2.5rem; color: var(--muted); }
+input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+a { color: var(--action); }
+nav { display: flex; gap: 1.25rem; margin-top: 1rem; font-weight: 600; }
+section { margin-top: 3.5rem; }
+h2 { margin: 0 0 .75rem; font: 600 1.5rem/1.2 ui-serif, Georgia, "Times New Roman", serif; }
+h3 { margin: 1.5rem 0 .4rem; color: var(--muted); font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; }
+pre { margin: 0; padding: .9rem 1rem; overflow-x: auto; border-radius: 6px; background: var(--note-bg); font: .85rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+section code { font: .9em ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+section ul { margin: 0; padding-left: 1.2rem; }
+.stack { display: grid; gap: .75rem; }
+.msg { margin: .75rem 0 0; font-weight: 600; }
+.msg.ok { color: var(--clear); }
+.msg.bad { color: var(--flag); }
+.hint { margin: .6rem 0 0; color: var(--muted); font-size: .9rem; }
 @media (max-width: 30rem) { .row { flex-direction: column; } }
 </style>
 </head>
@@ -99,6 +113,82 @@ small { display: block; margin-top: 2.5rem; color: var(--muted); }
   <div id="out" role="status" aria-live="polite" hidden></div>
 
   <small>Only the domain is used for the check. Results come from public blocklists and can occasionally be wrong. A clean result doesn’t prove an address exists.</small>
+  <nav><a href="#docs">API docs</a><a href="#access">Early access</a></nav>
+
+  <section id="docs">
+    <h2>API docs</h2>
+    <p class="lead">One endpoint. Send exactly one of <code>email</code> or <code>domain</code> as JSON. Subdomains of listed providers match too. If you can, send just the domain so full addresses never leave your server.</p>
+
+    <h3>curl</h3>
+    <pre>curl -X POST https://disposable-email-api.bleachchyxo.workers.dev/v1/check \
+  -H "Content-Type: application/json" \
+  -d '{"domain":"mailinator.com"}'</pre>
+
+    <h3>JavaScript</h3>
+    <pre>async function isDisposable(email) {
+  try {
+    const res = await fetch(
+      "https://disposable-email-api.bleachchyxo.workers.dev/v1/check",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+        signal: AbortSignal.timeout(5000)
+      }
+    );
+    if (!res.ok) return false; // fail open
+    const data = await res.json();
+    return data.disposable === true;
+  } catch {
+    return false; // fail open
+  }
+}</pre>
+
+    <h3>Python</h3>
+    <pre>import requests
+
+r = requests.post(
+    "https://disposable-email-api.bleachchyxo.workers.dev/v1/check",
+    json={"domain": "mailinator.com"},
+    timeout=5,
+)
+print(r.json()["disposable"])</pre>
+
+    <h3>Response</h3>
+    <pre>{ "disposable": true, "domain": "mailinator.com" }</pre>
+
+    <h3>Errors</h3>
+    <ul>
+      <li><code>400</code> missing or invalid input, or both fields sent</li>
+      <li><code>405</code> wrong method, use POST</li>
+      <li><code>413</code> request body over 4 KB</li>
+      <li><code>429</code> too many requests, retry later</li>
+    </ul>
+    <p class="hint">If a call fails, we suggest letting the signup through rather than blocking a real user.</p>
+  </section>
+
+  <section id="access">
+    <h2>Early access</h2>
+    <p class="lead">Hosted API keys and higher limits are coming. Leave your email and we’ll tell you when they’re ready.</p>
+    <form id="signup" class="stack" novalidate>
+      <label for="email">Email address</label>
+      <div class="row">
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com">
+        <button type="submit">Notify me</button>
+      </div>
+      <label for="volume">Expected checks per month (optional)</label>
+      <select id="volume" name="volume">
+        <option value="">Not sure yet</option>
+        <option>Under 1,000</option>
+        <option>1,000 to 10,000</option>
+        <option>10,000 to 100,000</option>
+        <option>Over 100,000</option>
+      </select>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+    </form>
+    <p id="signup-msg" class="msg" role="status" aria-live="polite"></p>
+    <p class="hint">We’ll only use your email, and your usage estimate if you add one, to tell you about this API. It’s stored with our form provider and we won’t sell it. To have it deleted, email <a href="mailto:YOUR-EMAIL-HERE">YOUR-EMAIL-HERE</a>.</p>
+  </section>
 </main>
 
 <script>
@@ -167,6 +257,37 @@ form.addEventListener("submit", async (event) => {
     clearTimeout(timer);
     button.disabled = false;
     button.textContent = "Check";
+  }
+});
+
+// Paste your form service URL here (for example https://formspree.io/f/yourid).
+const FORM_ENDPOINT = "";
+
+const signup = document.getElementById("signup");
+const signupMsg = document.getElementById("signup-msg");
+
+signup.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const say = (text, ok) => {
+    signupMsg.textContent = text;
+    signupMsg.className = "msg " + (ok ? "ok" : "bad");
+  };
+  const data = new FormData(signup);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.get("email")).trim()))
+    return say("Enter a valid email address.", false);
+  if (!FORM_ENDPOINT) return say("Signup isn’t connected yet.", false);
+
+  const submit = signup.querySelector("button");
+  submit.disabled = true;
+  try {
+    const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: data });
+    if (!res.ok) throw new Error();
+    signup.reset();
+    say("Thanks. You’re on the list.", true);
+  } catch {
+    say("Couldn’t send that. Please try again.", false);
+  } finally {
+    submit.disabled = false;
   }
 });
 </script>
