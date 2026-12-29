@@ -3,159 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Disposable email checker</title>
-<meta name="description" content="Paste an email address or domain to see whether it belongs to a disposable email service.">
+<title>Portable Cloud: private file storage</title>
+<meta name="description" content="A small cloud file storage service built on open-source software. In development.">
 <style>
-:root {
-  --paper: #f3f5f7; --ink: #14202b; --muted: #5b6874; --rule: #cdd5dc; --field: #ffffff;
-  --action: #1f4e9c; --action-ink: #ffffff;
-  --flag: #b4400f; --flag-bg: #fbece3; --clear: #1b6b43; --clear-bg: #e4f3ea; --note-bg: #e8ecf0;
-  color-scheme: light dark;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #10161c; --ink: #e8edf1; --muted: #93a0ab; --rule: #2b3640; --field: #17202a;
-    --action: #7aa5ee; --action-ink: #0c1626;
-    --flag: #f2a27a; --flag-bg: #2e1a10; --clear: #82cfa3; --clear-bg: #12261b; --note-bg: #1c252e;
-  }
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body {
-  min-height: 100vh; padding: 3rem 1.25rem;
-  background: var(--paper); color: var(--ink);
-  font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-main { max-width: 34rem; margin: 0 auto; }
-h1 { margin: 0 0 .5rem; font: 600 clamp(1.9rem, 6vw, 2.6rem)/1.1 ui-serif, Georgia, "Times New Roman", serif; letter-spacing: -.01em; }
-h2 { margin: 0 0 .75rem; font: 600 1.5rem/1.2 ui-serif, Georgia, "Times New Roman", serif; }
-.lead { margin: 0 0 2rem; color: var(--muted); }
-section .lead { margin-bottom: 1rem; }
-label { display: block; margin-bottom: .4rem; font-weight: 600; }
-.row { display: flex; gap: .5rem; }
-input {
-  flex: 1; min-width: 0; padding: .8rem .9rem;
-  border: 1px solid var(--rule); border-radius: 6px;
-  background: var(--field); color: var(--ink); font: inherit;
-}
-button, .btn {
-  display: inline-block; padding: .8rem 1.25rem; border: 0; border-radius: 6px;
-  background: var(--action); color: var(--action-ink);
-  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
-}
-button:disabled { opacity: .6; cursor: progress; }
-input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
-#out { margin-top: 1.5rem; }
-.result { padding: 1.1rem 1.25rem; border-radius: 6px; border-left: 5px solid; }
-.result strong { display: block; margin-bottom: .2rem; font: 600 1.5rem/1.2 ui-serif, Georgia, serif; }
-code { font: .9em ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
-pre { margin: 0 0 1.25rem; padding: .9rem 1rem; overflow-x: auto; border-radius: 6px; background: var(--note-bg); font: .85rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-.flag { background: var(--flag-bg); border-color: var(--flag); color: var(--flag); }
-.clear { background: var(--clear-bg); border-color: var(--clear); color: var(--clear); }
-.note { background: var(--note-bg); border-color: var(--muted); color: var(--ink); }
-.result span { color: var(--ink); }
-small, .hint { display: block; color: var(--muted); }
-small { margin-top: 2.5rem; }
-.hint { margin-top: .75rem; font-size: .9rem; }
-section { margin-top: 3.5rem; }
-@media (max-width: 30rem) { .row { flex-direction: column; } }
+:root{color-scheme:light;--bg:#eef2f4;--panel:#fff;--ink:#14262e;--soft:#4d636d;--line:#c9d5da;--sea:#0b6e75;--on:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1c22;--panel:#172930;--ink:#e6eff1;--soft:#9fb4bc;--line:#2c434c;--sea:#54c2c4;--on:#08262a}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+.wrap{max-width:46rem;margin:auto;padding:0 1.25rem}
+header{display:flex;justify-content:space-between;gap:1rem;padding-top:1.5rem;font-weight:700}
+a{color:var(--sea)}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.08;letter-spacing:-.02em;margin:4rem 0 1rem}
+h2{font-size:1.4rem;margin:3.5rem 0 .75rem}
+p{color:var(--soft);max-width:34rem}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1.25rem;margin-top:2rem}
+.plans{display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:inherit;cursor:pointer;padding:.45rem 1rem;border:1px solid var(--sea);border-radius:4px;background:none;color:var(--sea)}
+button[aria-pressed=true]{background:var(--sea);color:var(--on)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.meter{height:14px;background:var(--line);margin:1.25rem 0 .5rem}
+.meter i{display:block;height:100%;background:var(--sea);width:0}
+ul{padding-left:1.1rem;color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:4rem;padding:1.5rem 0 2rem;color:var(--soft);font-size:.9rem}
+h3{margin:2rem 0 .75rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.75rem}
+article{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1rem}
+.price{color:var(--ink);font-weight:700;margin-top:.75rem}
+label{display:block;margin-bottom:.75rem}
+input{display:block;width:100%;font:inherit;padding:.45rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+button:disabled{cursor:not-allowed;opacity:.6}
 </style>
 </head>
 <body>
-<main>
-  <h1>Disposable email checker</h1>
-  <p class="lead">Paste an email address or a domain to see if it comes from a throwaway email service.</p>
+<div class="wrap">
+  <header><span>Portable Cloud</span><nav><a href="#services">Services</a> &nbsp; <a href="#register">Register</a></nav></header>
 
-  <form id="form" novalidate>
-    <label for="value">Email address or domain</label>
-    <div class="row">
-      <input id="value" name="value" type="text" inputmode="email" autocomplete="off"
-             autocapitalize="off" spellcheck="false" placeholder="name@example.com">
-      <button id="go" type="submit">Check</button>
+  <main>
+    <h1>Your files, on a cloud you can leave.</h1>
+    <p>Private file storage built on open-source software, with standard ways in and out.</p>
+
+    <section class="box" aria-labelledby="pick">
+      <h2 id="pick" style="margin-top:0">Try a storage size</h2>
+      <div class="plans">
+        <button type="button" data-gb="10" aria-pressed="true">10 GB</button>
+        <button type="button" data-gb="50" aria-pressed="false">50 GB</button>
+        <button type="button" data-gb="100" aria-pressed="false">100 GB</button>
+      </div>
+      <div class="meter" aria-hidden="true"><i id="fill"></i></div>
+      <p id="result" aria-live="polite"></p>
+    </section>
+
+    <h2>What we’re building</h2>
+    <ul>
+      <li>A file manager in your browser</li>
+      <li>SFTP access for scripts and tools</li>
+      <li>A fixed storage limit for every account</li>
+    </ul>
+
+    <h2 id="services">Services and planned prices</h2>
+    <p>None of these can be ordered yet. Prices are in USD and may change before launch.</p>
+
+    <h3>Unmanaged: you run it</h3>
+    <div class="grid">
+      <article><h4>File storage</h4><p>Browser file manager and SFTP, with a fixed limit. You manage your files and keep your own copies.</p><p class="price">10 GB $2/month<br>50 GB $6/month<br>100 GB $10/month</p></article>
+      <article><h4>Virtual server</h4><p>A Linux server you administer yourself: updates, security and backups are yours.</p><p class="price">Price not set yet</p></article>
     </div>
-  </form>
 
-  <div id="out" role="status" aria-live="polite" hidden></div>
+    <h3>Managed: we run it with you</h3>
+    <div class="grid">
+      <article><h4>Backup Care</h4><p>You run the server. We run off-site backups, failure alerts and a quarterly restore test. Storage is billed separately.</p><p class="price">$39 per server/month</p></article>
+      <article><h4>Managed App Server</h4><p>Supported updates, monitoring, backups, a monthly restore test and a report.</p><p class="price">$129 per server/month</p></article>
+      <article><h4>Migration</h4><p>A move to a supported server, agreed in writing with a way back.</p><p class="price">From $250, one time</p></article>
+    </div>
 
-  <small>Only the domain is used for the check. Results come from public blocklists and can occasionally be wrong. A clean result doesn’t prove an address exists.</small>
+    <h2 id="register">Register</h2>
+    <p>Accounts aren’t open yet. This form is a preview and sends nothing.</p>
+    <div class="box">
+      <label>Email<input type="email" disabled placeholder="you@example.com"></label>
+      <label>Password<input type="password" disabled></label>
+      <button type="button" disabled>Create account (coming soon)</button>
+    </div>
 
-  <section>
-    <h2>Use it in your app</h2>
-    <p class="lead">The same check is available as a REST API on API.market, with a free plan to try it and pay-as-you-go pricing after that. Send exactly one of <code>email</code> or <code>domain</code> as JSON and you get this back:</p>
-    <pre>{ "disposable": true, "domain": "mailinator.com" }</pre>
-    <a class="btn" href="https://api.market/store/bleachchyxo/disposable-email-check">Get API access on API.market</a>
-    <p class="hint">The checker above is a rate-limited demo.</p>
-  </section>
-</main>
+    <h2 id="status">Status</h2>
+    <p>In development. Sign-ups aren’t open yet, and this page collects no data.</p>
+  </main>
 
+  <footer>Portable Cloud, <span id="year"></span></footer>
+</div>
 <script>
-const API_URL = "https://disposable-email-api.bleachchyxo.workers.dev/v1/public/check";
-
-const form = document.getElementById("form");
-const input = document.getElementById("value");
-const button = document.getElementById("go");
-const out = document.getElementById("out");
-
-function show(kind, title, detail) {
-  const heading = document.createElement("strong");
-  const body = document.createElement("span");
-  heading.textContent = title;
-  if (typeof detail === "string") body.textContent = detail;
-  else body.append(...detail);
-  out.replaceChildren(heading, body);
-  out.className = "result " + kind;
-  out.hidden = false;
+const sample = 6; // GB of example files
+const buttons = document.querySelectorAll('[data-gb]');
+function show(button) {
+  const gb = Number(button.dataset.gb);
+  buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+  document.getElementById('fill').style.width = (sample / gb * 100) + '%';
+  document.getElementById('result').textContent =
+    `${sample} GB of example files would leave ${gb - sample} GB free.`;
 }
-
-function domainText(domain, rest) {
-  const code = document.createElement("code");
-  code.textContent = domain;
-  return [code, " " + rest];
-}
-
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const value = input.value.trim();
-  if (!value) return show("note", "Nothing to check", "Enter an email address or a domain.");
-
-  button.disabled = true;
-  button.textContent = "Checking…";
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 10000);
-
-  try {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(value.includes("@") ? { email: value } : { domain: value }),
-      signal: controller.signal
-    });
-    const data = await res.json().catch(() => ({}));
-
-    if (res.ok && typeof data.disposable === "boolean" && typeof data.domain === "string") {
-      if (data.disposable) {
-        show("flag", "Disposable", domainText(data.domain, "is on our list of disposable email domains."));
-      } else {
-        show("clear", "Not flagged", domainText(data.domain, "isn’t on our list of disposable email domains."));
-      }
-    } else if (res.ok) {
-      show("note", "Unexpected response", "The service returned an invalid response. Try again later.");
-    } else if (res.status === 400) {
-      show("note", "Invalid input", "That isn’t a valid email address or domain. Try something like name@example.com.");
-    } else if (res.status === 429) {
-      show("note", "Too many checks", "You’ve made a lot of requests. Wait a minute and try again.");
-    } else {
-      show("note", "Service error", "Something went wrong on our side. Try again in a moment.");
-    }
-  } catch (err) {
-    if (err.name === "AbortError") show("note", "Timed out", "The check took too long. Try again.");
-    else show("note", "Connection problem", "Couldn’t reach the service. Check your connection and try again.");
-  } finally {
-    clearTimeout(timer);
-    button.disabled = false;
-    button.textContent = "Check";
-  }
-});
+buttons.forEach(b => b.addEventListener('click', () => show(b)));
+show(buttons[0]);
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
